@@ -67,7 +67,7 @@ class HashingEmbedder:
 
 
 class FastEmbedEmbedder:
-    min_relevance = 0.35
+    min_relevance = 0.55  # bge-small scores unrelated text around 0.3-0.5
 
     def __init__(self, model_name):
         from fastembed import TextEmbedding  # imported lazily: optional, heavy

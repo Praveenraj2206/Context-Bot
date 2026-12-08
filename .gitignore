@@ -13,3 +13,7 @@ dist/
 # IDE
 .vscode/
 .idea/
+
+# Test artefacts
+e2e-screenshots/
+.pytest_cache/
