@@ -21,6 +21,7 @@ def create_message(
 
 
 def generate_title(context, first_message):
+    """V1 static title (kept for compatibility; V2 uses services/titles.py)."""
     titles = {
         "love": "❤️ Relationship Advice",
         "mentor": "🧠 Career Guidance",
@@ -43,6 +44,8 @@ def create_chat_session(
         "user_id": user_id,
         "title": title,
         "context": context,
+        "title_source": "default",
+        "message_count": 0,
         "created_at": datetime.utcnow(),
         "updated_at": datetime.utcnow()
     }
