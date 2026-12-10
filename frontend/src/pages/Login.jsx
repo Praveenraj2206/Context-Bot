@@ -46,7 +46,7 @@ export default function Login() {
     <AuthLayout
       title="Welcome back"
       subtitle="Sign in to continue your conversations."
-      footer={<>Don't have an account? <Link to="/register" className="font-medium text-violet-300 hover:text-violet-200">Create one</Link></>}
+      footer={<>Don't have an account? <Link to="/register" className="font-medium text-green-400 hover:text-green-200">Create one</Link></>}
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {info && <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">{info}</div>}

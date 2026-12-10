@@ -146,10 +146,10 @@ export default function Documents() {
             role="button"
             tabIndex={0}
             aria-label="Upload documents"
-            className={`group relative cursor-pointer overflow-hidden rounded-3xl border-2 border-dashed p-8 text-center transition md:p-12 ${dragging ? "border-violet-400 bg-violet-500/10" : "border-white/10 bg-ink-800/40 hover:border-violet-400/50 hover:bg-ink-800/70"}`}
+            className={`group relative cursor-pointer overflow-hidden rounded-3xl border-2 border-dashed p-8 text-center transition md:p-12 ${dragging ? "border-green-500 bg-green-600/10" : "border-white/10 bg-ink-800/40 hover:border-green-500/50 hover:bg-ink-800/70"}`}
           >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_0%,rgba(139,124,246,.12),transparent)]" />
-            <div className="relative mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-violet-500/20 to-sky-500/20 text-violet-200 transition group-hover:scale-105">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_0%,rgba(35,134,54,.12),transparent)]" />
+            <div className="relative mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[#238636]/25 to-[#3fb950]/10 text-green-200 transition group-hover:scale-105">
               <UploadCloud className="h-7 w-7" />
             </div>
             <p className="relative font-display text-lg font-semibold text-white">Drop files here or click to browse</p>
@@ -161,7 +161,7 @@ export default function Documents() {
             <div className="space-y-2">
               {uploads.map((u) => (
                 <div key={u.id} className="card flex items-center gap-3 p-3 animate-fade-up">
-                  {u.status === "done" ? <CheckCircle2 className="h-5 w-5 text-emerald-400" /> : u.status === "error" ? <FileText className="h-5 w-5 text-red-400" /> : <Spinner className="h-5 w-5 text-violet-300" />}
+                  {u.status === "done" ? <CheckCircle2 className="h-5 w-5 text-emerald-400" /> : u.status === "error" ? <FileText className="h-5 w-5 text-red-400" /> : <Spinner className="h-5 w-5 text-green-400" />}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-white">{u.name}</p>
                     {u.status === "error" ? (
@@ -170,7 +170,7 @@ export default function Documents() {
                       <>
                         <p className="text-xs text-slate-500">{u.status === "processing" ? "Extracting text & creating embeddings…" : u.status === "done" ? "Ready" : `Uploading ${u.progress}%`}</p>
                         <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
-                          <div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-sky-400 transition-all" style={{ width: `${u.status === "processing" ? 100 : u.progress}%` }} />
+                          <div className="h-full rounded-full bg-gradient-to-r from-[#238636] to-[#3fb950] transition-all" style={{ width: `${u.status === "processing" ? 100 : u.progress}%` }} />
                         </div>
                       </>
                     )}
@@ -196,7 +196,7 @@ export default function Documents() {
                   const Icon = TYPE_ICON[d.file_type] || File;
                   const isSel = selected.includes(d._id);
                   return (
-                    <div key={d._id} className={`card group flex flex-col p-4 transition hover:border-white/15 ${isSel ? "!border-violet-400/60 ring-1 ring-violet-400/30" : ""}`}>
+                    <div key={d._id} className={`card group flex flex-col p-4 transition hover:border-white/15 ${isSel ? "!border-green-500/60 ring-1 ring-green-500/30" : ""}`}>
                       <div className="flex items-start gap-3">
                         <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${TYPE_COLOR[d.file_type]}`}><Icon className="h-5 w-5" /></div>
                         <div className="min-w-0 flex-1">
@@ -205,11 +205,11 @@ export default function Documents() {
                             {d.file_type.toUpperCase()} · {formatBytes(d.size_bytes)}{d.page_count ? ` · ${d.page_count} pages` : ""}
                           </p>
                         </div>
-                        <input type="checkbox" checked={isSel} onChange={() => toggle(d._id)} className="mt-1 h-4 w-4 accent-violet-500" aria-label={`Select ${d.filename}`} />
+                        <input type="checkbox" checked={isSel} onChange={() => toggle(d._id)} className="mt-1 h-4 w-4 accent-green-600" aria-label={`Select ${d.filename}`} />
                       </div>
                       <p className="mt-3 text-xs text-slate-500">{d.chunk_count} chunks indexed · {formatDate(d.created_at)}</p>
                       <div className="mt-4 flex items-center gap-1 border-t border-white/[0.06] pt-3">
-                        <button onClick={() => askSelected([d._id])} className="btn-ghost !px-2.5 !py-1.5 text-xs text-violet-200"><MessageSquareText className="h-3.5 w-3.5" /> Ask</button>
+                        <button onClick={() => askSelected([d._id])} className="btn-ghost !px-2.5 !py-1.5 text-xs text-green-200"><MessageSquareText className="h-3.5 w-3.5" /> Ask</button>
                         <button onClick={() => openPreview(d)} className="btn-ghost !px-2.5 !py-1.5 text-xs"><Eye className="h-3.5 w-3.5" /> Preview</button>
                         <div className="flex-1" />
                         <button onClick={() => setConfirm(d)} className="icon-btn h-8 w-8 hover:text-red-300" aria-label={`Delete ${d.filename}`}><Trash2 className="h-4 w-4" /></button>

@@ -10,15 +10,16 @@ export default {
           accent: "#7c3aed",
           soft: "#a78bfa",
         },
+        // V1 GitHub-style dark palette (black / grey surfaces)
         ink: {
-          950: "#07080c",
-          900: "#0b0d12",
-          850: "#0f1218",
-          800: "#12151c",
-          750: "#161a23",
-          700: "#1c212c",
-          600: "#262c3a",
-          500: "#3a4255",
+          950: "#010409",
+          900: "#0d1117",
+          850: "#10151c",
+          800: "#161b22",
+          750: "#1c2128",
+          700: "#21262d",
+          600: "#30363d",
+          500: "#484f58",
         },
       },
       fontFamily: {
@@ -27,7 +28,7 @@ export default {
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(139,124,246,.25), 0 8px 40px -8px rgba(139,124,246,.35)",
+        glow: "0 0 0 1px rgba(46,160,67,.35), 0 8px 30px -10px rgba(46,160,67,.45)",
         soft: "0 10px 30px -12px rgba(0,0,0,.6)",
       },
       keyframes: {

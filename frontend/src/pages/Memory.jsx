@@ -121,7 +121,7 @@ export default function Memory() {
         actions={
           <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-300">
             <span className="hidden sm:inline">{enabled ? "On" : "Off"}</span>
-            <button role="switch" aria-checked={enabled} aria-label="Memory enabled" onClick={toggleEnabled} className={`relative h-6 w-11 rounded-full transition ${enabled ? "bg-violet-500" : "bg-white/10"}`}>
+            <button role="switch" aria-checked={enabled} aria-label="Memory enabled" onClick={toggleEnabled} className={`relative h-6 w-11 rounded-full transition ${enabled ? "bg-green-600" : "bg-white/10"}`}>
               <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${enabled ? "left-[22px]" : "left-0.5"}`} />
             </button>
           </label>

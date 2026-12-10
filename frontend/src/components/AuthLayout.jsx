@@ -13,7 +13,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
   return (
     <div className="grid min-h-[100dvh] bg-ink-900 lg:grid-cols-[1.05fr_1fr]">
       <div className="relative hidden overflow-hidden border-r border-white/[0.06] lg:block">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_30%_20%,rgba(139,124,246,.25),transparent),radial-gradient(50%_40%_at_80%_80%,rgba(56,189,248,.15),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_30%_20%,rgba(35,134,54,.25),transparent),radial-gradient(50%_40%_at_80%_80%,rgba(63,185,80,.15),transparent)]" />
         <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "url(/backgrounds/generic.svg)", backgroundSize: "600px" }} />
         <div className="relative flex h-full flex-col justify-between p-12">
           <Link to="/"><Logo size={36} /></Link>
@@ -24,7 +24,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
             <div className="mt-10 space-y-5">
               {POINTS.map(({ icon: Icon, title, text }) => (
                 <div key={title} className="flex gap-4">
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-violet-300"><Icon className="h-5 w-5" /></div>
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-green-400"><Icon className="h-5 w-5" /></div>
                   <div>
                     <p className="font-medium text-white">{title}</p>
                     <p className="text-sm text-slate-400">{text}</p>

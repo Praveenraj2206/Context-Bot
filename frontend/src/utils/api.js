@@ -1,10 +1,13 @@
 import axios from "axios";
 
-// Backend URL: set VITE_API_URL (e.g. http://localhost:5000/api) for local
-// development. Falls back to the deployed Render backend used by V1.
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "https://context-bot-g9ph.onrender.com/api"
-).replace(/\/$/, "");
+// Backend URL. Override with VITE_API_URL in frontend/.env.
+// `npm run dev` talks to the local Flask server; production builds fall back
+// to the deployed Render backend used by V1.
+const DEFAULT_API_URL = import.meta.env.DEV
+  ? "http://localhost:5000/api"
+  : "https://context-bot-g9ph.onrender.com/api";
+
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, "");
 
 const api = axios.create({ baseURL: API_BASE_URL });
 

@@ -23,7 +23,7 @@ function Stat({ icon: Icon, label, value, hint }) {
 
 function Meter({ label, used, limit }) {
   const pct = Math.min(100, Math.round((used / Math.max(limit, 1)) * 100));
-  const tone = pct >= 90 ? "bg-red-400" : pct >= 70 ? "bg-amber-400" : "bg-violet-400";
+  const tone = pct >= 90 ? "bg-red-400" : pct >= 70 ? "bg-amber-400" : "bg-green-500";
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between text-sm">
@@ -72,7 +72,7 @@ export default function Usage() {
             <>
               {profile && (
                 <div className="card flex flex-wrap items-center gap-4 p-5">
-                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-sky-500 font-display text-xl font-bold uppercase text-white">{profile.username?.[0]}</div>
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[#238636] to-[#3fb950] font-display text-xl font-bold uppercase text-white">{profile.username?.[0]}</div>
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-2 font-display text-lg font-semibold text-white"><User className="h-4 w-4 text-slate-400" /> {profile.username}</p>
                     <p className="flex items-center gap-2 text-sm text-slate-400"><Mail className="h-3.5 w-3.5" /> {profile.email}</p>

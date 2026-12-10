@@ -23,7 +23,10 @@ log = logging.getLogger("contextbot")
 def create_app(init_db=True):
     app = Flask(__name__)
     if not Config.JWT_SECRET_KEY:
-        raise RuntimeError("JWT_SECRET_KEY is not set. Add it to backend/.env")
+        raise RuntimeError(
+            "JWT_SECRET_KEY is not set. Copy backend/.env.example to backend/.env "
+            "and set JWT_SECRET_KEY to any long random text."
+        )
     app.config["JWT_SECRET_KEY"] = Config.JWT_SECRET_KEY
     app.config["JWT_ACCESS_TOKEN_EXPIRES"] = Config.JWT_ACCESS_TOKEN_EXPIRES
     # Uploads larger than this are rejected by Werkzeug before reaching our code.
@@ -57,7 +60,21 @@ def create_app(init_db=True):
 
     @app.route("/api/health")
     def health():
-        return jsonify({"status": "ok", "version": "2.0.0"}), 200
+        """Setup check. Reports what is configured, never the values."""
+        from db import get_db
+
+        try:
+            get_db().command("ping")
+            database = "connected"
+        except Exception:
+            database = "unreachable"
+        return jsonify({
+            "status": "ok",
+            "version": "2.0.0",
+            "database": database,
+            "groq_configured": bool(Config.GROQ_API_KEY),
+            "murf_configured": bool(os.getenv("MURF_API_KEY")),
+        }), 200
 
     @app.errorhandler(ApiError)
     def _api_error(exc):
@@ -83,14 +100,30 @@ def create_app(init_db=True):
         return jsonify({"error": "Internal server error", "code": "internal_error"}), 500
 
     if init_db:
-        try:
-            from db import ensure_indexes
-
-            ensure_indexes()
-        except Exception as exc:
-            log.warning("Database not ready at start-up: %s", exc)
+        _startup_checks()
 
     return app
+
+
+def _startup_checks():
+    """Print a clear summary so local setup problems are obvious."""
+    from db import ensure_indexes, get_db
+
+    where = "local MongoDB" if "localhost" in Config.MONGO_URI or "127.0.0.1" in Config.MONGO_URI else "remote MongoDB"
+    try:
+        get_db().command("ping")
+        ensure_indexes()
+        log.info("MongoDB: connected (%s, database '%s')", where, Config.MONGO_DB_NAME)
+    except Exception as exc:
+        log.error(
+            "MongoDB: NOT reachable (%s). Sign-up and login will fail until it is running. "
+            "Local: install/start MongoDB Community Server. Atlas: check MONGO_URI. Details: %s",
+            where, str(exc).split(",")[0],
+        )
+    if not Config.GROQ_API_KEY:
+        log.warning("GROQ_API_KEY is not set: login works, but AI replies will return an error.")
+    if not os.getenv("MURF_API_KEY"):
+        log.warning("MURF_API_KEY is not set: the voice (speaker) button will not work.")
 
 
 app = create_app(init_db=os.getenv("SKIP_DB_INIT") != "1")

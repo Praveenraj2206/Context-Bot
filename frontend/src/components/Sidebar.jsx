@@ -78,7 +78,7 @@ function SessionRow({ session, active, onOpen, onDeleted }) {
             if (e.key === "Escape") { setEditing(false); setTitle(session.title); }
           }}
           aria-label="Conversation title"
-          className="min-w-0 flex-1 rounded-md bg-ink-900 px-2 py-1 text-sm text-white outline-none ring-1 ring-violet-400/50"
+          className="min-w-0 flex-1 rounded-md bg-ink-900 px-2 py-1 text-sm text-white outline-none ring-1 ring-green-500/50"
         />
         <button onClick={save} className="icon-btn h-7 w-7 text-emerald-300" aria-label="Save title"><Check className="h-3.5 w-3.5" /></button>
         <button onClick={() => { setEditing(false); setTitle(session.title); }} className="icon-btn h-7 w-7" aria-label="Cancel rename"><X className="h-3.5 w-3.5" /></button>
@@ -198,7 +198,7 @@ export default function Sidebar({ onNavigate }) {
       </div>
 
       <div className="flex items-center gap-3 border-t border-white/[0.06] p-3">
-        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-sky-500 text-sm font-semibold uppercase text-white">
+        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#238636] to-[#3fb950] text-sm font-semibold uppercase text-white">
           {username.slice(0, 1)}
         </div>
         <div className="min-w-0 flex-1">

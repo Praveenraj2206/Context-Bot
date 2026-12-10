@@ -1,6 +1,6 @@
 export const CONTEXTS = [
   {
-    id: "generic", name: "Generic", emoji: "💬", accent: "#22c55e",
+    id: "generic", name: "Generic", emoji: "💬", accent: "#238636",
     desc: "All-purpose assistant for everyday questions and ideas.",
     headline: "What's on your mind?",
     sub: "Ask me anything — ideas, questions, drafts, decisions. I'm here for all of it.",

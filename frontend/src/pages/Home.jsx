@@ -33,14 +33,14 @@ const STEPS = [
 function HeroPreview() {
   return (
     <div className="relative mx-auto w-full max-w-xl">
-      <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-violet-600/30 via-indigo-500/20 to-sky-400/20 blur-3xl" />
+      <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-[#238636]/30 via-[#2ea043]/20 to-[#3fb950]/10 blur-3xl" />
       <div className="card relative overflow-hidden p-0 shadow-soft">
         <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
           <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
           <span className="ml-3 text-xs text-slate-500">💻 Coding · Warranty manual.pdf</span>
         </div>
         <div className="space-y-4 p-5 text-left text-sm">
-          <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-gradient-to-br from-sky-500/90 to-sky-500/60 px-4 py-2.5 text-white">
+          <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-gradient-to-br from-[#238636] to-[#2ea043] px-4 py-2.5 text-white">
             Summarise the warranty terms as a table
           </div>
           <div className="flex gap-3">
@@ -48,8 +48,8 @@ function HeroPreview() {
             <div className="flex-1 rounded-2xl rounded-tl-md border border-white/[0.07] bg-ink-750 p-3">
               <div className="overflow-hidden rounded-lg border border-white/10 text-xs">
                 <div className="grid grid-cols-2 bg-white/[0.05] font-semibold text-white"><span className="px-3 py-1.5">Term</span><span className="px-3 py-1.5">Details</span></div>
-                <div className="grid grid-cols-2 border-t border-white/[0.07] text-slate-300"><span className="px-3 py-1.5">Duration</span><span className="px-3 py-1.5">24 months <b className="rounded bg-violet-500/60 px-1 text-[9px] text-white">1</b></span></div>
-                <div className="grid grid-cols-2 border-t border-white/[0.07] text-slate-300"><span className="px-3 py-1.5">Exclusions</span><span className="px-3 py-1.5">Water damage <b className="rounded bg-violet-500/60 px-1 text-[9px] text-white">2</b></span></div>
+                <div className="grid grid-cols-2 border-t border-white/[0.07] text-slate-300"><span className="px-3 py-1.5">Duration</span><span className="px-3 py-1.5">24 months <b className="rounded bg-green-600/60 px-1 text-[9px] text-white">1</b></span></div>
+                <div className="grid grid-cols-2 border-t border-white/[0.07] text-slate-300"><span className="px-3 py-1.5">Exclusions</span><span className="px-3 py-1.5">Water damage <b className="rounded bg-green-600/60 px-1 text-[9px] text-white">2</b></span></div>
               </div>
               <div className="mt-3 flex gap-2 text-[10px] text-slate-400">
                 <span className="chip !py-0.5">1 · manual.pdf p.2</span><span className="chip !py-0.5">2 · manual.pdf p.3</span>
@@ -189,11 +189,11 @@ export default function Home() {
 
       {/* Hero */}
       <section className="relative">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_0%,rgba(139,124,246,.22),transparent)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_0%,rgba(35,134,54,.22),transparent)]" />
         <div className="pointer-events-none absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "url(/backgrounds/generic.svg)", backgroundSize: "600px" }} />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-14 md:px-6 md:pt-24 lg:grid-cols-2">
           <div className="animate-fade-up text-center lg:text-left">
-            <span className="chip mx-auto mb-6 lg:mx-0"><Sparkles className="h-3.5 w-3.5 text-violet-300" /> Version 2 · RAG, memory & insights</span>
+            <span className="chip mx-auto mb-6 lg:mx-0"><Sparkles className="h-3.5 w-3.5 text-green-400" /> Version 2 · RAG, memory & insights</span>
             <h1 className="font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl md:text-6xl">
               An AI assistant that <span className="gradient-text">gets your context.</span>
             </h1>
@@ -239,8 +239,8 @@ export default function Home() {
         </div>
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="card group p-6 transition hover:-translate-y-0.5 hover:border-violet-400/30">
-              <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-violet-500/20 to-sky-500/10 text-violet-200 transition group-hover:scale-105"><Icon className="h-5 w-5" /></div>
+            <div key={title} className="card group p-6 transition hover:-translate-y-0.5 hover:border-green-500/30">
+              <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-[#238636]/25 to-[#3fb950]/10 text-green-200 transition group-hover:scale-105"><Icon className="h-5 w-5" /></div>
               <h3 className="mt-5 font-display text-lg font-semibold text-white">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">{text}</p>
             </div>
@@ -280,7 +280,7 @@ export default function Home() {
 
       {/* CTA */}
       <section className="px-4 pb-24 md:px-6">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-600/30 via-indigo-600/20 to-sky-500/20 p-10 text-center md:p-16">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#238636]/30 via-[#238636]/15 to-[#3fb950]/10 p-10 text-center md:p-16">
           <h2 className="font-display text-3xl font-bold text-white md:text-4xl">Ready for a smarter conversation?</h2>
           <p className="mx-auto mt-3 max-w-xl text-slate-300">Create your free account and pick up exactly where you left off — every time.</p>
           <button onClick={() => navigate(loggedIn ? "/chat" : "/register")} className="btn mt-8 bg-white !px-6 !py-3 text-base font-semibold text-ink-900 hover:bg-slate-100">

@@ -5,7 +5,7 @@ import React, { useState } from "react";
  * data-ends anchored to the baseline, recessive grid, per-bar hover tooltip,
  * and an accessible table fallback for screen readers.
  */
-export default function BarChart({ data, valueKey, label, color = "#8b7cf6", height = 160, format = (v) => v.toLocaleString() }) {
+export default function BarChart({ data, valueKey, label, color = "#3fb950", height = 160, format = (v) => v.toLocaleString() }) {
   const [hover, setHover] = useState(null);
   const max = Math.max(1, ...data.map((d) => d[valueKey]));
   const niceMax = (() => {

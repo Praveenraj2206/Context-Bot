@@ -28,7 +28,9 @@ def _bool(name, default=False):
 
 class Config:
     # ── Core ────────────────────────────────────────────────────────────────
-    MONGO_URI = os.getenv("MONGO_URI")
+    # Defaults to a local MongoDB server for development; set MONGO_URI to your
+    # Atlas connection string when deploying.
+    MONGO_URI = os.getenv("MONGO_URI") or "mongodb://localhost:27017/moodchatbot"
     MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "moodchatbot")
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
     # V1 used Flask-JWT-Extended's default 15 minute expiry, which silently

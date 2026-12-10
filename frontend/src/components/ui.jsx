@@ -9,13 +9,13 @@ export function Logo({ size = 32, withText = true }) {
   return (
     <div className="flex items-center gap-2.5">
       <div
-        className="relative grid place-items-center rounded-xl bg-gradient-to-br from-violet-500 via-indigo-500 to-sky-500 shadow-glow"
+        className="relative grid place-items-center rounded-xl bg-gradient-to-br from-[#238636] via-[#2ea043] to-[#3fb950] shadow-glow"
         style={{ width: size, height: size }}
       >
         <svg viewBox="0 0 24 24" width={size * 0.58} height={size * 0.58} fill="none" aria-hidden="true">
           <path d="M5 7.5A3.5 3.5 0 0 1 8.5 4h7A3.5 3.5 0 0 1 19 7.5v5a3.5 3.5 0 0 1-3.5 3.5H11l-4 3.5V16a3.5 3.5 0 0 1-2-3.2V7.5Z" fill="white" fillOpacity=".95" />
-          <circle cx="9.5" cy="10" r="1.2" fill="#6d5cf0" />
-          <circle cx="14.5" cy="10" r="1.2" fill="#6d5cf0" />
+          <circle cx="9.5" cy="10" r="1.2" fill="#238636" />
+          <circle cx="14.5" cy="10" r="1.2" fill="#238636" />
         </svg>
       </div>
       {withText && <span className="font-display text-lg font-bold tracking-tight text-white">ContextBot</span>}
@@ -27,7 +27,7 @@ export function EmptyState({ icon: Icon, title, children, action }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center animate-fade-in">
       {Icon && (
-        <div className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-white/[0.05] text-violet-300">
+        <div className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-white/[0.05] text-green-400">
           <Icon className="h-6 w-6" />
         </div>
       )}
@@ -113,7 +113,7 @@ const TOAST_ICONS = { success: CheckCircle2, error: XCircle, info: Info };
 const TOAST_STYLES = {
   success: "border-emerald-500/30 text-emerald-200",
   error: "border-red-500/30 text-red-200",
-  info: "border-violet-500/30 text-violet-200",
+  info: "border-green-600/30 text-green-200",
 };
 
 export function ToastProvider({ children }) {

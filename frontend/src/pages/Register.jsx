@@ -42,7 +42,7 @@ export default function Register() {
     <AuthLayout
       title="Create your account"
       subtitle="Free to use. Your chats, documents and memories stay private."
-      footer={<>Already have an account? <Link to="/login" className="font-medium text-violet-300 hover:text-violet-200">Sign in</Link></>}
+      footer={<>Already have an account? <Link to="/login" className="font-medium text-green-400 hover:text-green-200">Sign in</Link></>}
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <ErrorBanner>{error}</ErrorBanner>

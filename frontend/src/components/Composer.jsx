@@ -92,7 +92,7 @@ export function DocumentPicker({ documents, selected, onChange }) {
           {documents.length === 0 ? (
             <div className="px-3 py-4 text-sm text-slate-400">
               No documents yet.{" "}
-              <Link to="/documents" className="text-violet-300 underline">Upload one</Link>
+              <Link to="/documents" className="text-green-400 underline">Upload one</Link>
             </div>
           ) : (
             <div className="max-h-64 overflow-y-auto">
