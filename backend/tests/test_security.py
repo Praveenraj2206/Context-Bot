@@ -166,3 +166,18 @@ def test_same_email_different_case_cannot_register_twice(client):
     r = client.post("/api/auth/register", json={"username": "zed2", "email": "ZED@example.com",
                                                 "password": "secret123"})
     assert r.status_code == 409
+
+
+def test_database_outage_returns_clean_503(client, monkeypatch):
+    from pymongo.errors import ConfigurationError
+
+    import routes.auth as auth_routes
+
+    def broken():
+        raise ConfigurationError("The DNS query name does not exist: _mongodb._tcp.x.mongodb.net.")
+
+    monkeypatch.setattr(auth_routes, "get_db", broken)
+    r = client.post("/api/auth/login", json={"email": "a@b.co", "password": "secret123"})
+    assert r.status_code == 503
+    assert r.get_json()["code"] == "database_unavailable"
+    assert "mongodb.net" not in r.get_data(as_text=True)

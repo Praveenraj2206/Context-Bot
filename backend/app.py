@@ -4,6 +4,7 @@ import os
 from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
+from pymongo.errors import PyMongoError
 from werkzeug.exceptions import HTTPException
 
 from config import Config
@@ -93,6 +94,12 @@ def create_app(init_db=True):
     def _http_error(exc):
         return jsonify({"error": exc.description or exc.name,
                         "code": exc.name.lower().replace(" ", "_")}), exc.code
+
+    @app.errorhandler(PyMongoError)
+    def _database_error(exc):
+        log.error("Database error: %s", str(exc).split(",")[0])
+        return jsonify({"error": "The database is unavailable. Please try again shortly.",
+                        "code": "database_unavailable"}), 503
 
     @app.errorhandler(Exception)
     def _unhandled(exc):
